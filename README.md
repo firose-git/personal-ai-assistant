@@ -29,12 +29,12 @@
 
 ### Experience PersonalJarvis in Action
 
-<video src="demo_video.mp4" controls width="100%">
-Your browser does not support embedded video.
-<a href="demo_video.mp4">Watch the PersonalJarvis Demo</a>
-</video>
+<div align="center">
+
+[![▶ WATCH PERSONALJARVIS DEMO](https://img.shields.io/badge/▶_WATCH_PERSONALJARVIS_DEMO-00C853?style=for-the-badge&logo=youtube&logoColor=white)](demo_video.mp4)
 
 </div>
+
 
 > **Note:** Keep `demo_video.mp4` in the root directory of this repository. GitHub README video playback requires a supported uploaded video asset; if the relative video tag does not render, use a GitHub video attachment URL instead.
 
