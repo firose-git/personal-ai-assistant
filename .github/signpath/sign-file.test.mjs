@@ -5,13 +5,13 @@ import { basename, dirname, join } from 'node:path';
 import { test } from 'node:test';
 import { signFile } from './sign-file.mjs';
 
-function fixture(t, filename = 'OpenJarvis setup.exe') {
+function fixture(t, filename = 'PersonalJarvis setup.exe') {
   const folder = mkdtempSync(join(tmpdir(), 'signpath-hook-test-'));
   t.after(() => rmSync(folder, { recursive: true, force: true }));
   const source = join(folder, filename);
   const uninstaller = filename.endsWith('.tmp');
   const original = uninstaller ? 'MZ original uninstaller bytes' : 'original unsigned bytes';
-  const signedName = uninstaller ? 'OpenJarvis-uninstaller.exe' : basename(source);
+  const signedName = uninstaller ? 'PersonalJarvis-uninstaller.exe' : basename(source);
   mkdirSync(dirname(source), { recursive: true });
   writeFileSync(source, original);
   writeFileSync(join(folder, 'index.js'), '// signer fixture');
@@ -67,7 +67,7 @@ test('uploads the original and replaces it only after signature verification', a
   await signFile(f.source, f);
   assert.equal(readFileSync(f.source, 'utf8'), 'signed bytes');
   assert.deepEqual(f.counts(), { uploads: 1, verifications: 1 });
-  assert.deepEqual(readdirSync(f.folder).sort(), ['OpenJarvis setup.exe', 'index.js']);
+  assert.deepEqual(readdirSync(f.folder).sort(), ['PersonalJarvis setup.exe', 'index.js']);
 });
 
 test('a rejected signing request leaves the original intact', async (t) => {
@@ -126,8 +126,8 @@ test('rejects other DLLs and plugin names outside the upstream staging directory
   const f = fixture(t);
   for (const staged of [
     'System.dll',
-    'frontend/src-tauri/target/release/openjarvis.dll',
-    'frontend/src-tauri/target/release/nsis/x64/Plugins/x86-unicode/openjarvis.dll',
+    'frontend/src-tauri/target/release/personaljarvis.dll',
+    'frontend/src-tauri/target/release/nsis/x64/Plugins/x86-unicode/personaljarvis.dll',
     'frontend/src-tauri/target/release/nsis/x64/Plugins/x86-unicode/WixUIExtension.dll',
     'frontend/src-tauri/target/release/wix/x64/wix/System.dll',
     'frontend/src-tauri/target/release/wix/x64/wix/UnrecognizedExtension.dll',
@@ -160,7 +160,7 @@ test('rejects temporary files that are not NSIS PE executables', async (t) => {
 test('requires a verified uninstaller and clears that proof after a failed retry', async (t) => {
   const uninstaller = fixture(t, 'nst54EC.tmp');
   const installer = fixture(t,
-    'frontend/src-tauri/target/release/bundle/nsis/OpenJarvis_1.2.3_x64-setup.exe');
+    'frontend/src-tauri/target/release/bundle/nsis/PersonalJarvis_1.2.3_x64-setup.exe');
   installer.env.RUNNER_TEMP = uninstaller.folder;
   await assert.rejects(signFile(installer.source, installer), /uninstaller has not been verified/);
   assert.equal(installer.counts().uploads, 0);

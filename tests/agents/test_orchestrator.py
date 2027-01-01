@@ -8,11 +8,11 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from openjarvis.agents._stubs import AgentContext
-from openjarvis.agents.orchestrator import OrchestratorAgent
-from openjarvis.core.events import EventBus, EventType
-from openjarvis.core.types import Conversation, Message, Role, ToolResult
-from openjarvis.tools._stubs import BaseTool, ToolSpec
+from personaljarvis.agents._stubs import AgentContext
+from personaljarvis.agents.orchestrator import OrchestratorAgent
+from personaljarvis.core.events import EventBus, EventType
+from personaljarvis.core.types import Conversation, Message, Role, ToolResult
+from personaljarvis.tools._stubs import BaseTool, ToolSpec
 
 # ---------------------------------------------------------------------------
 # Helpers

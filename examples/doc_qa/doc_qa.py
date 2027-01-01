@@ -19,8 +19,7 @@ import sys
 def main() -> None:
     parser = argparse.ArgumentParser(
         description=(
-            "Index documents and answer questions "
-            "with memory-augmented citations."
+            "Index documents and answer questions with memory-augmented citations."
         ),
     )
     parser.add_argument(
@@ -56,10 +55,10 @@ def main() -> None:
     args = parser.parse_args()
 
     try:
-        from openjarvis import Jarvis
+        from personaljarvis import Jarvis
     except ImportError:
         print(
-            "Error: openjarvis is not installed. "
+            "Error: personaljarvis is not installed. "
             "Install it with:  uv sync --extra dev",
             file=sys.stderr,
         )

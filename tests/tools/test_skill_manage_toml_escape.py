@@ -6,8 +6,8 @@ from pathlib import Path
 
 import pytest
 
-from openjarvis.skills.loader import load_skill
-from openjarvis.tools.skill_manage import SkillManageTool
+from personaljarvis.skills.loader import load_skill
+from personaljarvis.tools.skill_manage import SkillManageTool
 
 TRICKY = [
     'Say "hi" to the user',

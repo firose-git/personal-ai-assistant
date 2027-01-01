@@ -1,0 +1,32 @@
+[package]
+name = "personaljarvis-python"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "personaljarvis_rust"
+crate-type = ["cdylib"]
+
+[dependencies]
+personaljarvis-core = { path = "../personaljarvis-core" }
+personaljarvis-engine = { path = "../personaljarvis-engine" }
+personaljarvis-security = { path = "../personaljarvis-security" }
+personaljarvis-tools = { path = "../personaljarvis-tools" }
+personaljarvis-agents = { path = "../personaljarvis-agents" }
+personaljarvis-traces = { path = "../personaljarvis-traces" }
+personaljarvis-telemetry = { path = "../personaljarvis-telemetry" }
+personaljarvis-learning = { path = "../personaljarvis-learning" }
+personaljarvis-mcp = { path = "../personaljarvis-mcp" }
+personaljarvis-sessions = { path = "../personaljarvis-sessions" }
+personaljarvis-workflow = { path = "../personaljarvis-workflow" }
+personaljarvis-skills = { path = "../personaljarvis-skills" }
+personaljarvis-recipes = { path = "../personaljarvis-recipes" }
+personaljarvis-templates = { path = "../personaljarvis-templates" }
+personaljarvis-a2a = { path = "../personaljarvis-a2a" }
+personaljarvis-scheduler = { path = "../personaljarvis-scheduler" }
+pyo3 = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+tokio = { workspace = true }
+once_cell = { workspace = true }
+parking_lot = { workspace = true }

@@ -4,10 +4,10 @@
     <parameter name="version" required="true" />
   </parameters>
   <zip-file>
-    <pe-file path="*.exe" min-matches="0" product-name="OpenJarvis" product-version="${version}">
+    <pe-file path="*.exe" min-matches="0" product-name="PersonalJarvis" product-version="${version}">
       <authenticode-sign/>
     </pe-file>
-    <msi-file path="OpenJarvis_${version}_*.msi" min-matches="0">
+    <msi-file path="PersonalJarvis_${version}_*.msi" min-matches="0">
       <authenticode-sign/>
     </msi-file>
   </zip-file>

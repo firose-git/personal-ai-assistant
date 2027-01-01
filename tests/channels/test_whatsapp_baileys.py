@@ -9,10 +9,10 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 
-from openjarvis.channels._stubs import ChannelMessage, ChannelStatus
-from openjarvis.channels.whatsapp_baileys import WhatsAppBaileysChannel
-from openjarvis.core.events import EventBus, EventType
-from openjarvis.core.registry import ChannelRegistry
+from personaljarvis.channels._stubs import ChannelMessage, ChannelStatus
+from personaljarvis.channels.whatsapp_baileys import WhatsAppBaileysChannel
+from personaljarvis.core.events import EventBus, EventType
+from personaljarvis.core.registry import ChannelRegistry
 
 
 @pytest.fixture(autouse=True)

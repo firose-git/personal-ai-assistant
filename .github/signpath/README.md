@@ -7,8 +7,8 @@ the pinned official SignPath action. SignPath retrieves the artifact from GitHub
 and verifies its build origin. A signed file replaces the original only after
 Windows verifies its certificate, timestamp, and expected certificate thumbprint.
 Tauri then generates updater signatures over the final Authenticode-signed bytes.
-The artifact configuration also requires the `OpenJarvis` product name and the
-build's Tauri product version for PE files, and a versioned OpenJarvis MSI name.
+The artifact configuration also requires the `PersonalJarvis` product name and the
+build's Tauri product version for PE files, and a versioned PersonalJarvis MSI name.
 NSIS supplies its generated uninstaller as `nstXXXX.tmp`; the hook uploads an
 EXE-named copy and replaces the temporary file only after signature verification.
 The final setup EXE requires a verification record for that uninstaller from the
@@ -17,7 +17,7 @@ signed installer.
 
 ## Account setup
 
-The existing SignPath organization is `OpenJarvis [OSS]`, ID
+The existing SignPath organization is `PersonalJarvis [OSS]`, ID
 `f0a8257c-d9c7-47ef-a9d4-bcc1c9f46741`.
 
 1. Sign in to a personal SignPath account using the address that received the
@@ -32,7 +32,7 @@ The existing SignPath organization is `OpenJarvis [OSS]`, ID
    SignPath GitHub App for `open-jarvis/OpenJarvis`. The live connector rejects
    requests without it: `Failed to retrieve GitHub App token`. The app requests
    repository and organization administration write access, so an organization
-   owner must approve its installation. Select only the OpenJarvis repository.
+   owner must approve its installation. Select only the PersonalJarvis repository.
 5. Grant the CI user submitter access to the project's signing policy and store
    its API token in the repository secret listed below. Keep the token out of
    source files and logs.
@@ -44,7 +44,7 @@ The existing SignPath organization is `OpenJarvis [OSS]`, ID
    desktop release workflow and inspect the SignPath requests and Windows
    signature verification results before publishing a stable release.
 
-The existing project slug is `OpenJarvis`. The GitHub App is installed, the
+The existing project slug is `PersonalJarvis`. The GitHub App is installed, the
 GitHub.com trusted build system is linked, and the CI account has submitter
 access to `test-signing` and `release-signing`. The ZIP configuration in this
 directory is installed as `windows-desktop`. While the release certificate

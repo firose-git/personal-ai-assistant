@@ -4,9 +4,9 @@ from __future__ import annotations
 
 import pytest
 
-from openjarvis.core.types import RoutingContext
-from openjarvis.learning._stubs import QueryAnalyzer, RouterPolicy
-from openjarvis.learning.routing.router import DefaultQueryAnalyzer
+from personaljarvis.core.types import RoutingContext
+from personaljarvis.learning._stubs import QueryAnalyzer, RouterPolicy
+from personaljarvis.learning.routing.router import DefaultQueryAnalyzer
 
 
 class _DummyRouter(RouterPolicy):

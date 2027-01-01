@@ -125,10 +125,10 @@ def test_download_aliases_copy_the_verified_versioned_files(tmp_path):
     assert result.returncode == 0, result.stderr
     uploads = dict(json.loads(line) for line in log.read_text().splitlines())
     assert uploads == {
-        "OpenJarvis_universal.dmg": "OpenJarvis_1.0.5_universal.dmg",
-        "OpenJarvis_x64-setup.exe": "OpenJarvis_1.0.5_x64-setup.exe",
-        "OpenJarvis_arm64-setup.exe": "OpenJarvis_1.0.5_arm64-setup.exe",
-        "OpenJarvis_amd64.deb": "OpenJarvis_1.0.5_amd64.deb",
-        "OpenJarvis_x86_64.rpm": "OpenJarvis-1.0.5-1.x86_64.rpm",
-        "OpenJarvis_amd64.AppImage": "OpenJarvis_1.0.5_amd64.AppImage",
+        "PersonalJarvis_universal.dmg": "PersonalJarvis_1.0.5_universal.dmg",
+        "PersonalJarvis_x64-setup.exe": "PersonalJarvis_1.0.5_x64-setup.exe",
+        "PersonalJarvis_arm64-setup.exe": "PersonalJarvis_1.0.5_arm64-setup.exe",
+        "PersonalJarvis_amd64.deb": "PersonalJarvis_1.0.5_amd64.deb",
+        "PersonalJarvis_x86_64.rpm": "PersonalJarvis-1.0.5-1.x86_64.rpm",
+        "PersonalJarvis_amd64.AppImage": "PersonalJarvis_1.0.5_amd64.AppImage",
     }

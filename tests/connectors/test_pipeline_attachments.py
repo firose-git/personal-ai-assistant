@@ -7,10 +7,10 @@ from pathlib import Path
 
 import pytest
 
-from openjarvis.connectors._stubs import Attachment, Document
-from openjarvis.connectors.attachment_store import AttachmentStore
-from openjarvis.connectors.pipeline import IngestionPipeline
-from openjarvis.connectors.store import KnowledgeStore
+from personaljarvis.connectors._stubs import Attachment, Document
+from personaljarvis.connectors.attachment_store import AttachmentStore
+from personaljarvis.connectors.pipeline import IngestionPipeline
+from personaljarvis.connectors.store import KnowledgeStore
 
 # ---------------------------------------------------------------------------
 # Helpers

@@ -4,10 +4,10 @@ from __future__ import annotations
 
 from unittest.mock import MagicMock
 
-from openjarvis.agents._stubs import AgentContext, AgentResult
-from openjarvis.agents.simple import SimpleAgent
-from openjarvis.core.events import EventBus, EventType
-from openjarvis.core.types import Conversation, Message, Role
+from personaljarvis.agents._stubs import AgentContext, AgentResult
+from personaljarvis.agents.simple import SimpleAgent
+from personaljarvis.core.events import EventBus, EventType
+from personaljarvis.core.types import Conversation, Message, Role
 
 
 def _make_mock_engine(content: str = "Hello there!") -> MagicMock:

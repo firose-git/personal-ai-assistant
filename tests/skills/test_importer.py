@@ -7,10 +7,10 @@ from types import SimpleNamespace
 
 import pytest
 
-from openjarvis.skills.importer import SkillImporter
-from openjarvis.skills.parser import SkillParser
-from openjarvis.skills.sources.base import ResolvedSkill
-from openjarvis.skills.tool_translator import ToolTranslator
+from personaljarvis.skills.importer import SkillImporter
+from personaljarvis.skills.parser import SkillParser
+from personaljarvis.skills.sources.base import ResolvedSkill
+from personaljarvis.skills.tool_translator import ToolTranslator
 
 
 def _make_resolved(tmp_path: Path, body: str = "Body") -> ResolvedSkill:

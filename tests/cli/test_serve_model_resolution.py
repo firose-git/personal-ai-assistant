@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from openjarvis.cli.serve import _resolve_server_model
-from openjarvis.core.config import JarvisConfig
+from personaljarvis.cli.serve import _resolve_server_model
+from personaljarvis.core.config import JarvisConfig
 
 
 class _FakeEngine:

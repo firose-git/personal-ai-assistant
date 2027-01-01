@@ -24,6 +24,7 @@ env/
 # Testing
 .pytest_cache/
 .ruff_cache/
+.check-tmp/
 .coverage
 htmlcov/
 
@@ -53,7 +54,7 @@ results/
 logs/
 # Anchored to repo root — DO NOT use the unanchored form `traces/`.
 # hatchling honors .gitignore when building the wheel; an unanchored
-# `traces/` pattern matches src/openjarvis/traces/ and silently drops
+# `traces/` pattern matches src/personaljarvis/traces/ and silently drops
 # the runtime module from the wheel (issue #372).
 /traces/
 coding_task_*
@@ -67,11 +68,13 @@ site/
 # Frontend
 frontend/node_modules/
 frontend/dist/
+node_modules/
+.node_modules/
 
 # Desktop
 desktop/node_modules/
 desktop/dist/
-src/openjarvis/server/static/
+src/personaljarvis/server/static/
 
 # Desktop (Tauri)
 frontend/src-tauri/target/
@@ -101,8 +104,8 @@ CLAUDE.md
 # Research output
 research_mining_*
 .python-version
-src/openjarvis/channels/whatsapp_baileys_bridge/node_modules/
-src/openjarvis/agents/claude_code_runner/node_modules/
+src/personaljarvis/channels/whatsapp_baileys_bridge/node_modules/
+src/personaljarvis/agents/claude_code_runner/node_modules/
 
 # SQLite in-memory artifacts
 :memory:
@@ -116,9 +119,10 @@ scratch/
 
 # ---------------------------------------------------------------------------
 # Distillation runtime artifacts (defense in depth — these should always live
-# in ~/.openjarvis/, never inside the source tree, but we ignore them here in
-# case OPENJARVIS_HOME is misconfigured during dev)
+# in ~/.personaljarvis/, never inside the source tree, but we ignore them here in
+# case PERSONALJARVIS_HOME is misconfigured during dev)
 # ---------------------------------------------------------------------------
+.personaljarvis/
 .openjarvis/
 learning.db
 **/learning/sessions/

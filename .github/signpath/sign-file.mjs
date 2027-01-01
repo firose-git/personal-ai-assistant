@@ -35,7 +35,7 @@ export async function signFile(path, {
   const source = resolve(path);
   const uninstaller = /^nst[0-9a-f]+\.tmp$/i.test(basename(source));
   const receiptPath = env.RUNNER_TEMP && join(env.RUNNER_TEMP, 'signpath-nsis-uninstaller.json');
-  if (receiptPath && (uninstaller || basename(source).toLowerCase() === 'openjarvis-desktop.exe')) {
+  if (receiptPath && (uninstaller || basename(source).toLowerCase() === 'personaljarvis-desktop.exe')) {
     rmSync(receiptPath, { force: true });
   }
   if (!statSync(source).isFile()) {
@@ -83,7 +83,7 @@ export async function signFile(path, {
     if (uninstaller) {
       const unsigned = join(output, 'unsigned');
       mkdirSync(unsigned);
-      input = join(unsigned, 'OpenJarvis-uninstaller.exe');
+      input = join(unsigned, 'PersonalJarvis-uninstaller.exe');
       copyFileSync(source, input);
     }
     const { id } = await artifactClient.uploadArtifact(

@@ -8,8 +8,8 @@ from typing import Any, Dict, List
 import httpx
 import pytest
 
-from openjarvis.core.types import Message, Role
-from openjarvis.engine.ollama import OllamaEngine, _ollama_request_options
+from personaljarvis.core.types import Message, Role
+from personaljarvis.engine.ollama import OllamaEngine, _ollama_request_options
 
 
 def test_with_explicit_runtime_kwargs() -> None:

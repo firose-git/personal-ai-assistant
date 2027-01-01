@@ -9,9 +9,9 @@ from typing import Any, Dict, List
 import httpx
 import pytest
 
-from openjarvis.core.types import Message, Role
-from openjarvis.engine._stubs import InferenceEngine, StreamChunk
-from openjarvis.engine.openai_compat_engines import VLLMEngine
+from personaljarvis.core.types import Message, Role
+from personaljarvis.engine._stubs import InferenceEngine, StreamChunk
+from personaljarvis.engine.openai_compat_engines import VLLMEngine
 
 
 def _sse_transport(sse_lines: list[str]) -> httpx.MockTransport:

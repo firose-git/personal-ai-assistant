@@ -1,23 +1,23 @@
 ---
 title: Downloads
-description: Download the OpenJarvis desktop app, browser app, CLI, or Python SDK
+description: Download the PersonalJarvis desktop app, browser app, CLI, or Python SDK
 ---
 
 # Downloads
 
-OpenJarvis runs entirely on your hardware. Choose the interface that fits your workflow.
+PersonalJarvis runs entirely on your hardware. Choose the interface that fits your workflow.
 
 ---
 
 ## Desktop App
 
-The desktop app is a native window for the OpenJarvis chat UI. All inference and backend
+The desktop app is a native window for the PersonalJarvis chat UI. All inference and backend
 processing happens on your local machine — the app connects to the backend you start locally.
 
 !!! info "Backend required"
     Start the backend before opening the desktop app. The quickstart script handles everything:
     ```bash
-    git clone https://github.com/open-jarvis/OpenJarvis.git && cd OpenJarvis
+    git clone https://github.com/open-jarvis/OpenJarvis.git && cd PersonalJarvis
     ./scripts/quickstart.sh
     ```
 
@@ -25,12 +25,12 @@ processing happens on your local machine — the app connects to the backend you
 
 | Platform | Download | Notes |
 |----------|----------|-------|
-| macOS (Universal) | [:material-download: **OpenJarvis.dmg**](https://github.com/open-jarvis/OpenJarvis/releases/latest/download/OpenJarvis_universal.dmg) | Apple Silicon + Intel |
-| Windows (x64) | [:material-download: **OpenJarvis-setup.exe**](https://github.com/open-jarvis/OpenJarvis/releases/latest/download/OpenJarvis_x64-setup.exe) | Windows 10+ |
-| Windows (ARM64) | [:material-download: **OpenJarvis-arm64-setup.exe**](https://github.com/open-jarvis/OpenJarvis/releases/latest/download/OpenJarvis_arm64-setup.exe) | Windows 11 on ARM |
-| Linux (DEB) | [:material-download: **OpenJarvis.deb**](https://github.com/open-jarvis/OpenJarvis/releases/latest/download/OpenJarvis_amd64.deb) | Ubuntu, Debian |
-| Linux (RPM) | [:material-download: **OpenJarvis.rpm**](https://github.com/open-jarvis/OpenJarvis/releases/latest/download/OpenJarvis_x86_64.rpm) | Fedora, RHEL |
-| Linux (AppImage) | [:material-download: **OpenJarvis.AppImage**](https://github.com/open-jarvis/OpenJarvis/releases/latest/download/OpenJarvis_amd64.AppImage) | Any distro |
+| macOS (Universal) | [:material-download: **PersonalJarvis.dmg**](https://github.com/open-jarvis/OpenJarvis/releases/latest/download/PersonalJarvis_universal.dmg) | Apple Silicon + Intel |
+| Windows (x64) | [:material-download: **PersonalJarvis-setup.exe**](https://github.com/open-jarvis/OpenJarvis/releases/latest/download/PersonalJarvis_x64-setup.exe) | Windows 10+ |
+| Windows (ARM64) | [:material-download: **PersonalJarvis-arm64-setup.exe**](https://github.com/open-jarvis/OpenJarvis/releases/latest/download/PersonalJarvis_arm64-setup.exe) | Windows 11 on ARM |
+| Linux (DEB) | [:material-download: **PersonalJarvis.deb**](https://github.com/open-jarvis/OpenJarvis/releases/latest/download/PersonalJarvis_amd64.deb) | Ubuntu, Debian |
+| Linux (RPM) | [:material-download: **PersonalJarvis.rpm**](https://github.com/open-jarvis/OpenJarvis/releases/latest/download/PersonalJarvis_x86_64.rpm) | Fedora, RHEL |
+| Linux (AppImage) | [:material-download: **PersonalJarvis.AppImage**](https://github.com/open-jarvis/OpenJarvis/releases/latest/download/PersonalJarvis_amd64.AppImage) | Any distro |
 
 !!! tip "All releases"
     Browse all versions on the [GitHub Releases](https://github.com/open-jarvis/OpenJarvis/releases) page.
@@ -41,18 +41,18 @@ release approval, and privacy information.
 ### macOS: "app is damaged" fix
 
 macOS Gatekeeper quarantines apps downloaded from the internet that aren't notarized
-by Apple. If you see **"OpenJarvis is damaged and can't be opened"**, run this in
+by Apple. If you see **"PersonalJarvis is damaged and can't be opened"**, run this in
 Terminal to clear the quarantine flag:
 
 ```bash
-xattr -cr /Applications/OpenJarvis.app
+xattr -cr /Applications/PersonalJarvis.app
 ```
 
 Then open the app normally. If you installed from the DMG but haven't moved it to
 `/Applications` yet, point the command at wherever the `.app` bundle is:
 
 ```bash
-xattr -cr ~/Downloads/OpenJarvis.app
+xattr -cr ~/Downloads/PersonalJarvis.app
 ```
 
 !!! note
@@ -74,7 +74,7 @@ The backend (Ollama, Python API server, inference) runs separately on your machi
 
 ```bash
 git clone https://github.com/open-jarvis/OpenJarvis.git
-cd OpenJarvis/desktop
+cd PersonalJarvis/desktop
 npm install
 npm run tauri build
 ```
@@ -92,7 +92,7 @@ your machine and the frontend connects via `localhost`.
 
 ```bash
 git clone https://github.com/open-jarvis/OpenJarvis.git
-cd OpenJarvis
+cd PersonalJarvis
 ./scripts/quickstart.sh
 ```
 
@@ -112,7 +112,7 @@ If you prefer to run each step yourself:
 
     ```bash
     git clone https://github.com/open-jarvis/OpenJarvis.git
-    cd OpenJarvis
+    cd PersonalJarvis
     uv sync --extra desktop
     cd frontend && npm install && cd ..
     ```
@@ -152,14 +152,14 @@ Then open [http://localhost:5173](http://localhost:5173).
 
 ## CLI
 
-The command-line interface is the fastest way to interact with OpenJarvis
+The command-line interface is the fastest way to interact with PersonalJarvis
 programmatically. Every feature is accessible from the terminal.
 
 ### Install
 
 ```bash
 git clone https://github.com/open-jarvis/OpenJarvis.git
-cd OpenJarvis
+cd PersonalJarvis
 uv sync
 ```
 
@@ -207,14 +207,14 @@ For programmatic access, the `Jarvis` class provides a high-level sync API.
 
 ```bash
 git clone https://github.com/open-jarvis/OpenJarvis.git
-cd OpenJarvis
+cd PersonalJarvis
 uv sync
 ```
 
 ### Quick example
 
 ```python
-from openjarvis import Jarvis
+from personaljarvis import Jarvis
 
 j = Jarvis()
 print(j.ask("Explain quicksort in two sentences."))
@@ -239,7 +239,7 @@ print(result["turns"])         # number of agent turns
 For full control, use the `SystemBuilder`:
 
 ```python
-from openjarvis import SystemBuilder
+from personaljarvis import SystemBuilder
 
 system = (
     SystemBuilder()

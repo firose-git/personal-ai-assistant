@@ -7,11 +7,11 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from openjarvis.agents._stubs import AgentResult
-from openjarvis.agents.deep_research import DeepResearchAgent
-from openjarvis.connectors.store import KnowledgeStore
-from openjarvis.core.registry import AgentRegistry
-from openjarvis.tools.knowledge_search import KnowledgeSearchTool
+from personaljarvis.agents._stubs import AgentResult
+from personaljarvis.agents.deep_research import DeepResearchAgent
+from personaljarvis.connectors.store import KnowledgeStore
+from personaljarvis.core.registry import AgentRegistry
+from personaljarvis.tools.knowledge_search import KnowledgeSearchTool
 
 # ---------------------------------------------------------------------------
 # Fixtures

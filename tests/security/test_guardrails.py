@@ -9,12 +9,12 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from openjarvis.core.events import EventBus, EventType
-from openjarvis.core.types import Message, Role, ToolCall
-from openjarvis.engine._stubs import StreamChunk
-from openjarvis.security.guardrails import GuardrailsEngine, SecurityBlockError
-from openjarvis.security.scanner import SecretScanner
-from openjarvis.security.types import RedactionMode
+from personaljarvis.core.events import EventBus, EventType
+from personaljarvis.core.types import Message, Role, ToolCall
+from personaljarvis.engine._stubs import StreamChunk
+from personaljarvis.security.guardrails import GuardrailsEngine, SecurityBlockError
+from personaljarvis.security.scanner import SecretScanner
+from personaljarvis.security.types import RedactionMode
 
 
 def _make_mock_engine(response_content: str = "Hello!") -> MagicMock:

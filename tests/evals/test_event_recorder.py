@@ -4,7 +4,11 @@ from __future__ import annotations
 
 import threading
 
-from openjarvis.evals.core.event_recorder import AgentEvent, EventRecorder, EventType
+from personaljarvis.evals.core.event_recorder import (
+    AgentEvent,
+    EventRecorder,
+    EventType,
+)
 
 
 class TestEventType:

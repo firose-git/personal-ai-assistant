@@ -11,8 +11,8 @@ import pytest
 from click.testing import CliRunner
 from rich.console import Console
 
-from openjarvis.cli.model import ollama_pull
-from openjarvis.core.config import JarvisConfig
+from personaljarvis.cli.model import ollama_pull
+from personaljarvis.core.config import JarvisConfig
 
 
 class TestOllamaPull:
@@ -72,7 +72,7 @@ class TestPullCliMultiEngine:
     """Test the pull CLI command dispatches to correct engine."""
 
     def test_pull_ollama_stream_error_exits_unsuccessfully(self) -> None:
-        from openjarvis.cli import cli
+        from personaljarvis.cli import cli
 
         response = httpx.Response(
             200,
@@ -80,7 +80,9 @@ class TestPullCliMultiEngine:
             content=b'{"status":"pulling manifest"}\n{"error":"disk full"}\n',
         )
         with (
-            mock.patch("openjarvis.cli.model.load_config", return_value=JarvisConfig()),
+            mock.patch(
+                "personaljarvis.cli.model.load_config", return_value=JarvisConfig()
+            ),
             mock.patch("httpx.stream", return_value=closing(response)),
         ):
             result = CliRunner().invoke(
@@ -92,11 +94,11 @@ class TestPullCliMultiEngine:
         assert "Successfully pulled" not in result.output
 
     def test_pull_llamacpp_uses_huggingface_cli(self) -> None:
-        from openjarvis.cli import cli
+        from personaljarvis.cli import cli
 
         runner = CliRunner()
         with (
-            mock.patch("openjarvis.cli.model.load_config") as mock_cfg,
+            mock.patch("personaljarvis.cli.model.load_config") as mock_cfg,
             mock.patch("subprocess.run") as mock_run,
         ):
             mock_cfg.return_value.engine.default = "llamacpp"
@@ -114,11 +116,11 @@ class TestPullCliMultiEngine:
         assert "qwen3.5-9b-q4_k_m.gguf" in call_args
 
     def test_pull_mlx_uses_huggingface_cli(self) -> None:
-        from openjarvis.cli import cli
+        from personaljarvis.cli import cli
 
         runner = CliRunner()
         with (
-            mock.patch("openjarvis.cli.model.load_config") as mock_cfg,
+            mock.patch("personaljarvis.cli.model.load_config") as mock_cfg,
             mock.patch("subprocess.run") as mock_run,
         ):
             mock_cfg.return_value.engine.default = "mlx"
@@ -136,11 +138,11 @@ class TestPullCliMultiEngine:
         assert "mlx-community/Qwen3.5-9B-MLX-4bit" in call_args
 
     def test_pull_llamacpp_huggingface_cli_not_found(self) -> None:
-        from openjarvis.cli import cli
+        from personaljarvis.cli import cli
 
         runner = CliRunner()
         with (
-            mock.patch("openjarvis.cli.model.load_config") as mock_cfg,
+            mock.patch("personaljarvis.cli.model.load_config") as mock_cfg,
             mock.patch("subprocess.run", side_effect=FileNotFoundError),
         ):
             mock_cfg.return_value.engine.default = "llamacpp"
@@ -179,9 +181,9 @@ class TestSchemeLessOllamaHost:
     def test_pull_command_with_scheme_less_env_host(
         self, monkeypatch: pytest.MonkeyPatch, tmp_path
     ) -> None:
-        from openjarvis.cli.model import pull
+        from personaljarvis.cli.model import pull
 
-        monkeypatch.setenv("OPENJARVIS_HOME", str(tmp_path))
+        monkeypatch.setenv("PERSONALJARVIS_HOME", str(tmp_path))
         monkeypatch.setenv("OLLAMA_HOST", "127.0.0.1:11434")
         seen = self._capture_stream(monkeypatch)
 
@@ -197,7 +199,7 @@ class TestSchemeLessOllamaHost:
 
         from rich.console import Console
 
-        from openjarvis.cli.init_cmd import _do_download
+        from personaljarvis.cli.init_cmd import _do_download
 
         monkeypatch.setenv("OLLAMA_HOST", "127.0.0.1:11434")
         seen = self._capture_stream(monkeypatch)

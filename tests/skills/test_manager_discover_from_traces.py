@@ -5,9 +5,9 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any, List
 
-from openjarvis.core.events import EventBus
-from openjarvis.core.types import StepType, Trace, TraceStep
-from openjarvis.skills.manager import SkillManager
+from personaljarvis.core.events import EventBus
+from personaljarvis.core.types import StepType, Trace, TraceStep
+from personaljarvis.skills.manager import SkillManager
 
 
 class _FakeTraceStore:

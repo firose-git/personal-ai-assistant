@@ -1,29 +1,29 @@
 [workspace]
 resolver = "2"
 members = [
-    "crates/openjarvis-core",
-    "crates/openjarvis-engine",
-    "crates/openjarvis-agents",
-    "crates/openjarvis-tools",
-    "crates/openjarvis-learning",
-    "crates/openjarvis-telemetry",
-    "crates/openjarvis-traces",
-    "crates/openjarvis-security",
-    "crates/openjarvis-mcp",
-    "crates/openjarvis-python",
-    "crates/openjarvis-sessions",
-    "crates/openjarvis-workflow",
-    "crates/openjarvis-skills",
-    "crates/openjarvis-recipes",
-    "crates/openjarvis-templates",
-    "crates/openjarvis-a2a",
-    "crates/openjarvis-scheduler",
+    "crates/personaljarvis-core",
+    "crates/personaljarvis-engine",
+    "crates/personaljarvis-agents",
+    "crates/personaljarvis-tools",
+    "crates/personaljarvis-learning",
+    "crates/personaljarvis-telemetry",
+    "crates/personaljarvis-traces",
+    "crates/personaljarvis-security",
+    "crates/personaljarvis-mcp",
+    "crates/personaljarvis-python",
+    "crates/personaljarvis-sessions",
+    "crates/personaljarvis-workflow",
+    "crates/personaljarvis-skills",
+    "crates/personaljarvis-recipes",
+    "crates/personaljarvis-templates",
+    "crates/personaljarvis-a2a",
+    "crates/personaljarvis-scheduler",
 ]
 
 # LLVM's release strip pass can leave this Mach-O cdylib's LINKEDIT string
 # pool misaligned on recent macOS linkers (#1291). Keep the workaround scoped
 # to the extension; do not change linker settings for desktop executables.
-[profile.release.package.openjarvis-python]
+[profile.release.package.personaljarvis-python]
 strip = "none"
 
 # uuid 1.27 requires Rust 1.89; keep this aligned with rust-toolchain.toml.

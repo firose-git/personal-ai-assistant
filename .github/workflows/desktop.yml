@@ -97,7 +97,7 @@ jobs:
         run: |
           New-Item -ItemType Directory -Path signing-probe | Out-Null
           $source = (Resolve-Path '.github/signpath/probe.cs').Path
-          $output = Join-Path (Get-Location) 'signing-probe\OpenJarvis-signing-probe.exe'
+          $output = Join-Path (Get-Location) 'signing-probe\PersonalJarvis-signing-probe.exe'
           & "$env:WINDIR/Microsoft.NET/Framework64/v4.0.30319/csc.exe" `
             /nologo /target:exe "/out:$output" $source
           if ($LASTEXITCODE -ne 0) { throw 'Could not compile the signing probe' }
@@ -107,7 +107,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: signpath-connection-probe
-          path: signing-probe/OpenJarvis-signing-probe.exe
+          path: signing-probe/PersonalJarvis-signing-probe.exe
           if-no-files-found: error
           retention-days: 7
 
@@ -136,7 +136,7 @@ jobs:
           certutil -f -addstore Root $certificate
           if ($LASTEXITCODE -ne 0) { throw 'Could not trust the test certificate' }
           & .github/signpath/verify-signature.ps1 `
-            -Path signing-probe/signed/OpenJarvis-signing-probe.exe `
+            -Path signing-probe/signed/PersonalJarvis-signing-probe.exe `
             -ExpectedThumbprint 5E682B604B89D2F1AA2DFF9CF5A9C7F293FA4F13
 
   test-signpath:
@@ -328,7 +328,7 @@ jobs:
           PYO3_CROSS_PYTHON_IMPLEMENTATION: CPython
         run: |
           uv sync --locked --extra dev --extra desktop --extra inference-cloud --extra inference-google --group desktop-native
-          uv run python -c "import sysconfig, openjarvis_rust; assert sysconfig.get_platform() == 'win-amd64'; print('x64 backend and Rust extension import OK')"
+          uv run python -c "import sysconfig, personaljarvis_rust; assert sysconfig.get_platform() == 'win-amd64'; print('x64 backend and Rust extension import OK')"
           uv run jarvis --version
           uv run pytest tests/hardware/test_hardware_profiles.py tests/core/test_utils.py -q
 
@@ -355,7 +355,7 @@ jobs:
         shell: bash
         run: |
           node frontend/src-tauri/scripts/verify-arm64-pe.mjs \
-            frontend/src-tauri/target/aarch64-pc-windows-msvc/release/openjarvis-desktop.exe \
+            frontend/src-tauri/target/aarch64-pc-windows-msvc/release/personaljarvis-desktop.exe \
             frontend/src-tauri/binaries/ollama-aarch64-pc-windows-msvc.exe \
             frontend/src-tauri/binaries/ollama-runtime-aarch64-pc-windows-msvc/lib/ollama/llama-server.exe
           frontend/src-tauri/binaries/ollama-aarch64-pc-windows-msvc.exe --version
@@ -915,7 +915,7 @@ jobs:
         shell: bash
         run: |
           node frontend/src-tauri/scripts/verify-arm64-pe.mjs \
-            frontend/src-tauri/target/aarch64-pc-windows-msvc/release/openjarvis-desktop.exe \
+            frontend/src-tauri/target/aarch64-pc-windows-msvc/release/personaljarvis-desktop.exe \
             frontend/src-tauri/binaries/ollama-aarch64-pc-windows-msvc.exe \
             frontend/src-tauri/binaries/ollama-runtime-aarch64-pc-windows-msvc/lib/ollama/llama-server.exe
 
@@ -1002,12 +1002,12 @@ jobs:
             gh release upload "$STABLE_TAG" "$DOWNLOAD_DIR/$alias" \
               --repo "$GITHUB_REPOSITORY" --clobber
           done <<EOF
-          OpenJarvis_${VERSION}_universal.dmg OpenJarvis_universal.dmg
-          OpenJarvis_${VERSION}_x64-setup.exe OpenJarvis_x64-setup.exe
-          OpenJarvis_${VERSION}_arm64-setup.exe OpenJarvis_arm64-setup.exe
-          OpenJarvis_${VERSION}_amd64.deb OpenJarvis_amd64.deb
-          OpenJarvis-${VERSION}-1.x86_64.rpm OpenJarvis_x86_64.rpm
-          OpenJarvis_${VERSION}_amd64.AppImage OpenJarvis_amd64.AppImage
+          PersonalJarvis_${VERSION}_universal.dmg PersonalJarvis_universal.dmg
+          PersonalJarvis_${VERSION}_x64-setup.exe PersonalJarvis_x64-setup.exe
+          PersonalJarvis_${VERSION}_arm64-setup.exe PersonalJarvis_arm64-setup.exe
+          PersonalJarvis_${VERSION}_amd64.deb PersonalJarvis_amd64.deb
+          PersonalJarvis-${VERSION}-1.x86_64.rpm PersonalJarvis_x86_64.rpm
+          PersonalJarvis_${VERSION}_amd64.AppImage PersonalJarvis_amd64.AppImage
           EOF
 
       - name: Publish verified stable release

@@ -1,6 +1,6 @@
 # Code signing policy
 
-OpenJarvis Windows desktop signing is being configured through the SignPath
+PersonalJarvis Windows desktop signing is being configured through the SignPath
 Foundation program. The production certificate is pending technical review;
 existing unsigned Windows releases do not gain a signature retroactively.
 Test-certificate builds are for internal verification and are not published as
@@ -12,7 +12,7 @@ Free code signing provided by [SignPath.io](https://signpath.io/), certificate b
 ## Responsibilities
 
 - **Committers and reviewers:** collaborators with write, maintain, or admin
-  access to the [OpenJarvis repository](https://github.com/open-jarvis/OpenJarvis).
+  access to the [PersonalJarvis repository](https://github.com/open-jarvis/OpenJarvis).
   Changes from other contributors require a maintainer's review, including
   changes to build scripts and release workflows.
 - **Signing approver:** [Elliot Slusky](https://github.com/ElliotSlusky).
@@ -33,7 +33,7 @@ The build verifies the returned Windows signature, certificate thumbprint, and
 timestamp before using a signed file. Tauri updater signatures are generated
 after Authenticode signing. Third-party binaries, including Ollama, NSIS/Tauri
 plugins, and WiX extensions, retain their upstream bytes and any existing
-signatures. OpenJarvis does not sign them with its project certificate.
+signatures. PersonalJarvis does not sign them with its project certificate.
 
 ## Privacy
 

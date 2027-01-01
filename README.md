@@ -1,189 +1,397 @@
-<div align="center">
-  <img alt="OpenJarvis" src="assets/OpenJarvis_Horizontal_Logo.png" width="400">
-
-  <p><i>Personal AI, On Personal Devices.</i></p>
-
-  <p>
-    <a href="https://arxiv.org/abs/2605.17172"><img src="https://img.shields.io/badge/arXiv-2605.17172-b31b1b.svg" alt="arXiv"></a>
-    <a href="https://openjarvis.stanford.edu/"><img src="https://img.shields.io/badge/project-OpenJarvis-blue" alt="Project"></a>
-    <a href="https://open-jarvis.github.io/OpenJarvis/"><img src="https://img.shields.io/badge/docs-mkdocs-blue" alt="Docs"></a>
-    <img src="https://img.shields.io/badge/python-%3E%3D3.11-blue" alt="Python">
-    <img src="https://img.shields.io/badge/license-Apache%202.0-green" alt="License">
-    <a href="https://discord.gg/CMVBmDQ5Fj"><img src="https://img.shields.io/badge/discord-join-7289da?logo=discord&logoColor=white" alt="Discord"></a>
-    <a href="https://x.com/OpenJarvisAI"><img src="https://img.shields.io/badge/X-@OpenJarvisAI-black?logo=x&logoColor=white" alt="X / Twitter"></a>
-  </p>
-</div>
-
----
 
 <div align="center">
-  <img alt="OpenJarvis demo reel" src="assets/openjarvis_demo_reel.webp" width="75%">
-</div>
 
----
+# PersonalJarvis
 
-> **[Documentation](https://open-jarvis.github.io/OpenJarvis/)**
->
-> **[Project Site](https://openjarvis.stanford.edu/)**
->
-> **[Paper](https://arxiv.org/abs/2605.17172)**
->
-> **[Leaderboard](https://open-jarvis.github.io/OpenJarvis/leaderboard/)**
->
-> **[Roadmap](https://open-jarvis.github.io/OpenJarvis/development/roadmap/)**
+### Personal AI. On Your Personal Devices.
 
-## Why OpenJarvis?
-
-Personal AI agents are exploding in popularity, but nearly all of them still route intelligence through cloud APIs. Your "personal" AI continues to depend on someone else's server. At the same time, our [Intelligence Per Watt](https://www.intelligence-per-watt.ai/) research showed that local language models already handle 88.7% of single-turn chat and reasoning queries, with intelligence efficiency improving 5.3× from 2023 to 2025. The models and hardware are increasingly ready. What has been missing is the software stack to make local-first personal AI practical.
-
-OpenJarvis is that stack. It is a framework for local-first personal AI, built around three core ideas: shared primitives for building on-device agents; evaluations that treat energy, FLOPs, latency, and dollar cost as first-class constraints alongside accuracy; and a learning loop that improves models using local trace data. The goal is simple: make it possible to build personal AI agents that run locally by default, calling the cloud only when truly necessary. OpenJarvis aims to be both a research platform and a production foundation for local AI, in the spirit of PyTorch.
-
-## Installation
-
-Pick your platform and run one command. Each installer handles [uv](https://docs.astral.sh/uv/), the Python venv, Ollama, and a starter model — about 3 minutes on broadband.
-
-| Platform | One-liner |
-|---|---|
-| **macOS · Linux · WSL2** | `curl -fsSL https://open-jarvis.github.io/OpenJarvis/install.sh \| bash` |
-| **Native Windows** | `irm https://open-jarvis.github.io/OpenJarvis/install.ps1 \| iex` |
-| **Desktop GUI** | Download `.exe` / `.dmg` / `.deb` / `.rpm` / `.AppImage` from the [latest release](https://github.com/open-jarvis/OpenJarvis/releases/latest) |
-
-See our [Code signing policy](docs/code-signing.md) for Windows signing status,
-release approval, and privacy information.
-
-Then `jarvis` to start. The Rust extension and larger models continue downloading in the background; `jarvis doctor` shows status.
-
-Prefer to read the installer before it runs? See [Review before you run](https://open-jarvis.github.io/OpenJarvis/getting-started/install/#review-before-you-run).
-
-Platform-specific notes (WSL2 setup, native-Windows scheduled-task service, desktop prerequisites, manual / contributor install): see the [installation docs](https://open-jarvis.github.io/OpenJarvis/getting-started/install/).
-
-## Quick Start
-
-```bash
-jarvis                          # start chatting (default: chat-simple)
-jarvis gui                      # start the graphical browser interface
-jarvis init --preset <name> --force  # replace config with a starter preset
-```
-
-`jarvis gui` starts the local API server and frontend, then opens the graphical
-chat interface in your default browser. It requires Node.js 22+ and is
-available from a source checkout; packaged desktop installers are available
-from the [latest release](https://github.com/open-jarvis/OpenJarvis/releases/latest).
-
-> Prefix `jarvis ...` with `uv run`, or `source .venv/bin/activate` first.
-
-| Preset | What it does |
-|---|---|
-| `morning-digest-mac` / `morning-digest-linux` / `morning-digest-minimal` | Spoken daily briefing from email, calendar, health, news |
-| `deep-research` | Multi-hop research across indexed docs with citations |
-| `code-assistant` | Agent with code execution, file I/O, and shell access |
-| `scheduled-monitor` | Stateful agent on a schedule with memory |
-| `chat-simple` | Lightweight conversation, no tools |
-
-Example:
-
-```bash
-jarvis init --preset morning-digest-mac --force
-jarvis connect gdrive          # one OAuth covers Gmail / Calendar / Tasks
-jarvis digest --fresh          # generate and play your first briefing
-```
-
-Per-preset deep dives: [morning digest](https://open-jarvis.github.io/OpenJarvis/user-guide/morning-digest/) · [deep research](https://open-jarvis.github.io/OpenJarvis/user-guide/deep-research/) · [code assistant](https://open-jarvis.github.io/OpenJarvis/user-guide/code-assistant/) · [scheduled monitor](https://open-jarvis.github.io/OpenJarvis/user-guide/scheduled-monitor/) · [chat simple](https://open-jarvis.github.io/OpenJarvis/user-guide/chat-simple/) · or the full [quickstart guide](https://open-jarvis.github.io/OpenJarvis/getting-started/quickstart/).
-
-### Skills
-
-Skills teach agents how to better use tools and improve their reasoning. Every skill is a tool — agents discover them from a catalog and invoke them on demand.
-
-```bash
-# Install skills from public sources
-jarvis skill install hermes:arxiv
-jarvis skill sync hermes --category research
-
-# Use skills with any agent
-jarvis ask "Use the code-explainer skill to explain this Python code: for i in range(5): print(i*2)"
-
-# Optimize skills from your trace history
-jarvis optimize skills --policy dspy
-
-# Benchmark the impact
-jarvis bench skills --max-samples 5 --seeds 42
-```
-
-Import from [Hermes Agent](https://github.com/NousResearch/hermes-agent) (~150 skills), [OpenClaw](https://github.com/openclaw/skills) (~13,700 community skills), or any GitHub repo. Skills follow the [agentskills.io](https://agentskills.io/specification) open standard.
-
-See the [Skills User Guide](https://open-jarvis.github.io/OpenJarvis/user-guide/skills/) and [Skills Tutorial](https://open-jarvis.github.io/OpenJarvis/tutorials/skills-workflow/) for details.
-
-### Built-in Agents
-
-OpenJarvis ships with eight built-in agents across three execution modes (on-demand, scheduled, continuous):
-
-| Agent | Type | What it does |
-|-------|------|-------------|
-| `morning_digest` | Scheduled | Daily briefing from email, calendar, health, news — with TTS audio |
-| `deep_research` | On-demand | Multi-hop research with citations across web and local docs |
-| `monitor_operative` | Continuous | Long-horizon monitoring with memory, compression, and retrieval |
-| `orchestrator` | On-demand | Multi-turn reasoning with automatic tool selection |
-| `native_react` | On-demand | ReAct (Thought-Action-Observation) loop agent |
-| `operative` | Continuous | Persistent autonomous agent with state management |
-| `native_openhands` | On-demand | CodeAct — generates and executes Python code |
-| `simple` | On-demand | Single-turn chat, no tools |
-
-See the [User Guide](https://open-jarvis.github.io/OpenJarvis/user-guide/morning-digest/) and [Tutorials](https://open-jarvis.github.io/OpenJarvis/tutorials/) for detailed setup instructions.
-
-Full documentation — including Docker deployment, cloud engines, development setup, and tutorials — at **[open-jarvis.github.io/OpenJarvis](https://open-jarvis.github.io/OpenJarvis/)**.
-
-## Community
-
-- **GitHub:** [github.com/open-jarvis/OpenJarvis](https://github.com/open-jarvis/OpenJarvis)
-- **Discord:** [discord.gg/CMVBmDQ5Fj](https://discord.gg/CMVBmDQ5Fj)
-- **X / Twitter:** [@OpenJarvisAI](https://x.com/OpenJarvisAI)
-- **Docs:** [open-jarvis.github.io/OpenJarvis](https://open-jarvis.github.io/OpenJarvis/)
-
-## Contributing
-
-We welcome contributions! See the [Contributing Guide](CONTRIBUTING.md) for incentives, contribution types, and the PR process.
-
-Quick start for contributors:
-
-```bash
-git clone https://github.com/open-jarvis/OpenJarvis.git
-cd OpenJarvis
-uv sync --extra dev
-uv run pre-commit install
-uv run pytest tests/ -v
-```
-
-Browse the [Roadmap](https://open-jarvis.github.io/OpenJarvis/development/roadmap/) for areas where help is needed. Comment **"take"** on any issue to get auto-assigned.
-
-## About
-
-OpenJarvis is part of [Intelligence Per Watt](https://www.intelligence-per-watt.ai/), a research initiative studying the intelligence efficiency of AI systems. The project is developed at [Hazy Research](https://hazyresearch.stanford.edu/) and the [Scaling Intelligence Lab](https://scalingintelligence.stanford.edu/) at [Stanford SAIL](https://ai.stanford.edu/).
-
-## Sponsors
+**A private, local-first personal AI assistant — built as a personal fork of Stanford's OpenJarvis.**
 
 <p>
-  <a href="https://www.laude.org/">Laude Institute</a> &bull;
-  <a href="https://datascience.stanford.edu/marlowe">Stanford Marlowe</a> &bull;
-  <a href="https://cloud.google.com/">Google Cloud Platform</a> &bull;
-  <a href="https://lambda.ai/">Lambda Labs</a> &bull;
-  <a href="https://ollama.com/">Ollama</a> &bull;
-  <a href="https://research.ibm.com/">IBM Research</a> &bull;
-  <a href="https://hai.stanford.edu/">Stanford HAI</a>
+  <a href="https://github.com/firose-git/personal-ai-assistant">
+    <img src="https://img.shields.io/badge/GitHub-PersonalJarvis-181717?style=for-the-badge&logo=github" alt="GitHub">
+  </a>
+  <a href="https://github.com/open-jarvis/OpenJarvis">
+    <img src="https://img.shields.io/badge/Based%20on-OpenJarvis-2563EB?style=for-the-badge" alt="OpenJarvis">
+  </a>
+  <img src="https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python">
+  <img src="https://img.shields.io/badge/License-Apache%202.0-16A34A?style=for-the-badge" alt="License">
 </p>
 
-## Citation
-```bibtex
-@misc{saadfalcon2026openjarvispersonalaipersonal,
-      title={OpenJarvis: Personal AI, On Personal Devices}, 
-      author={Jon Saad-Falcon and Avanika Narayan and Robby Manihani and Tanvir Bhathal and Herumb Shandilya and Hakki Orhun Akengin and Gabriel Bo and Andrew Park and Matthew Hart and Caia Costello and Chuan Li and Christopher Ré and Azalia Mirhoseini},
-      year={2026},
-      eprint={2605.17172},
-      archivePrefix={arXiv},
-      primaryClass={cs.LG},
-      url={https://arxiv.org/abs/2605.17172}, 
+**Created by Mohamed Firose**
+
+</div>
+
+---
+
+## 🎬 Project Demo
+
+<div align="center">
+
+### Experience PersonalJarvis in Action
+
+<video src="demo_video.mp4" controls width="100%">
+Your browser does not support embedded video.
+<a href="demo_video.mp4">Watch the PersonalJarvis Demo</a>
+</video>
+
+</div>
+
+> **Note:** Keep `demo_video.mp4` in the root directory of this repository. GitHub README video playback requires a supported uploaded video asset; if the relative video tag does not render, use a GitHub video attachment URL instead.
+
+---
+
+## ✨ About PersonalJarvis
+
+**PersonalJarvis** is my personal adaptation of the open-source **OpenJarvis** project developed by the original upstream research team.
+
+It builds upon the upstream local-first personal AI framework while introducing my own project identity, package naming and runtime configuration.
+
+The objective is to explore a personal AI assistant that can run on personal devices, provide an intuitive conversational experience and support intelligent agent-based workflows.
+
+### 🎯 Project Vision
+
+- Build a personal AI assistant.
+- Explore local-first AI experiences.
+- Support intelligent conversational interactions.
+- Enable extensible agent-based workflows.
+- Keep personal configuration and credentials under the user's control.
+
+> PersonalJarvis is an independent personal fork. The original OpenJarvis research, framework and reported research results belong to the upstream project and its researchers.
+
+---
+
+## 🧠 Key Features
+
+| Feature | Description |
+|---|---|
+| 💬 AI Chat | Conversational AI experience |
+| 🖥️ Local GUI | Browser-based graphical interface |
+| 🤖 AI Agents | Multiple agent execution workflows |
+| 🧩 Skills | Extend agent capabilities using skills |
+| 🔍 Deep Research | Research workflows with citations |
+| 🎙️ Voice Support | Speech input and output integrations |
+| ⚙️ Flexible Inference | Supported local and cloud inference providers |
+| 🔐 Configuration | Environment-based provider configuration |
+
+**Privacy note:** Local application execution does not automatically mean all AI processing is local. Cloud inference providers receive requests through their APIs. Configure a supported local inference engine if you want inference to remain on your device.
+
+---
+
+## 🚀 Installation & Setup
+
+### Requirements
+
+- Python 3.11 or later, within the supported version range of this checkout.
+- [uv](https://docs.astral.sh/uv/)
+- Node.js 22+ for the browser-based GUI.
+
+### 1. Clone Repository
+
+```powershell
+git clone https://github.com/firose-git/personal-ai-assistant.git
+
+cd personal-ai-assistant
+```
+
+### 2. Install Dependencies
+
+```powershell
+uv sync --extra dev --extra desktop --extra voice --extra inference-google
+```
+
+### 3. Configure Environment Variables
+
+Create your local `.env` file:
+
+```powershell
+if (-not (Test-Path .env)) {
+    Copy-Item .env.example .env
 }
 ```
 
-## License
+Add the required provider credentials to `.env`.
 
-[Apache 2.0](LICENSE)
+Example:
+
+```env
+GEMINI_API_KEY=your_api_key_here
+```
+
+**Never commit `.env` or expose your API keys publicly.**
+
+### 4. Run PersonalJarvis
+
+Example using Google cloud inference:
+
+```powershell
+uv run personaljarvis ask --engine cloud --model gemini-3-flash-preview "Hello"
+```
+
+Start interactive chat:
+
+```powershell
+uv run personaljarvis chat
+```
+
+Start voice chat:
+
+```powershell
+uv run personaljarvis chat --voice
+```
+
+Start the graphical interface:
+
+```powershell
+uv run personaljarvis gui
+```
+
+---
+
+## ⚡ Quick Commands
+
+```bash
+# Start PersonalJarvis
+personaljarvis
+
+# Launch browser GUI
+personaljarvis gui
+
+# Initialize a configuration preset
+personaljarvis init --preset chat-simple --force
+
+# Start conversational AI
+personaljarvis chat
+
+# Ask a question
+personaljarvis ask "Hello PersonalJarvis"
+```
+
+> Prefix commands with `uv run` if your virtual environment is not activated.
+
+---
+
+## 🤖 Built-in AI Agents
+
+PersonalJarvis includes upstream-derived agent workflows:
+
+| Agent | Execution | Purpose |
+|---|---|---|
+| `morning_digest` | Scheduled | Daily briefing |
+| `deep_research` | On-demand | Multi-step research |
+| `monitor_operative` | Continuous | Long-running monitoring |
+| `orchestrator` | On-demand | Multi-turn reasoning |
+| `native_react` | On-demand | ReAct agent workflow |
+| `operative` | Continuous | Persistent agent |
+| `native_openhands` | On-demand | Code execution workflows |
+| `simple` | On-demand | Lightweight chat |
+
+Refer to the upstream documentation for agent-specific requirements and supported integrations.
+
+---
+
+## 🧩 Skills & Extensions
+
+Skills extend agent capabilities by providing reusable instructions and tool workflows.
+
+Example commands:
+
+```bash
+# Install a skill
+personaljarvis skill install hermes:arxiv
+
+# Synchronize research skills
+personaljarvis skill sync hermes --category research
+
+# Use a skill
+personaljarvis ask "Use the code-explainer skill to explain this Python code"
+```
+
+Skills can be sourced from supported public repositories, including:
+
+- [Hermes Agent](https://github.com/NousResearch/hermes-agent)
+- [OpenClaw Skills](https://github.com/openclaw/skills)
+- [Agent Skills Standard](https://agentskills.io/specification)
+
+---
+
+## 🔐 Security & Secret Management
+
+Security is important for a personal AI application.
+
+PersonalJarvis may use API keys, access tokens, OAuth credentials and local configuration files.
+
+These must remain private and must never be pushed to GitHub.
+
+### Recommended `.gitignore`
+
+Add the following to your repository's `.gitignore`:
+
+```gitignore
+# =====================================
+# Environment Variables & Secrets
+# =====================================
+
+.env
+.env.*
+!.env.example
+!.env.template
+
+# API keys and credentials
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+token.json
+secrets/
+.secrets/
+
+# =====================================
+# Python
+# =====================================
+
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# =====================================
+# Node.js
+# =====================================
+
+node_modules/
+.next/
+dist/
+coverage/
+
+# =====================================
+# Local Configuration & Runtime
+# =====================================
+
+config.local.*
+data/
+runtime/
+logs/
+
+# =====================================
+# IDE & Operating System
+# =====================================
+
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+```
+
+### Verify Secret Protection
+
+Run:
+
+```powershell
+git status --short
+```
+
+Check whether `.env` is tracked:
+
+```powershell
+git ls-files .env
+```
+
+If the command returns `.env`, remove it from Git tracking:
+
+```powershell
+git rm --cached .env
+```
+
+Then commit the protection changes:
+
+```powershell
+git add .gitignore
+git commit -m "chore: protect environment secrets"
+```
+
+> **Important:** If API keys were already pushed to GitHub, revoke or rotate them with the provider. `.gitignore` cannot remove secrets from Git history.
+
+---
+
+## 📚 Original Project & Research
+
+PersonalJarvis is based on **OpenJarvis**, the original open-source research project.
+
+<div align="center">
+
+<a href="https://openjarvis.stanford.edu/">
+<img src="https://img.shields.io/badge/Official%20Project-OpenJarvis-blue?style=for-the-badge" alt="OpenJarvis">
+</a>
+
+<a href="https://arxiv.org/abs/2605.17172">
+<img src="https://img.shields.io/badge/Research-Paper-red?style=for-the-badge" alt="Research Paper">
+</a>
+
+</div>
+
+| Resource | Link |
+|---|---|
+| Official Website | [OpenJarvis](https://openjarvis.stanford.edu/) |
+| Source Repository | [GitHub](https://github.com/open-jarvis/OpenJarvis) |
+| Documentation | [Documentation](https://open-jarvis.github.io/OpenJarvis/) |
+| Research Paper | [arXiv](https://arxiv.org/abs/2605.17172) |
+| Leaderboard | [Leaderboard](https://open-jarvis.github.io/OpenJarvis/leaderboard/) |
+| Development Roadmap | [Roadmap](https://open-jarvis.github.io/OpenJarvis/development/roadmap/) |
+
+---
+
+## 👨‍💻 Developer
+
+<div align="center">
+
+### Mohamed Firose
+
+**Python Full Stack Developer | AI Application Developer | Technology Enthusiast**
+
+Building intelligent applications and exploring the future of AI.
+
+<p>
+<a href="https://github.com/firose-git">
+<img src="https://img.shields.io/badge/GitHub-firose--git-181717?style=for-the-badge&logo=github" alt="GitHub">
+</a>
+<a href="mailto:YOUR_EMAIL@example.com">
+<img src="https://img.shields.io/badge/Email-Contact-red?style=for-the-badge&logo=gmail&logoColor=white" alt="Email">
+</a>
+<a href="https://www.instagram.com/YOUR_USERNAME/">
+<img src="https://img.shields.io/badge/Instagram-Follow-E4405F?style=for-the-badge&logo=instagram&logoColor=white" alt="Instagram">
+</a>
+</p>
+
+</div>
+
+---
+
+## ⚖️ Attribution & Disclaimer
+
+PersonalJarvis is an independent personal fork/adaptation of OpenJarvis.
+
+- Not an official OpenJarvis release.
+- Not affiliated with or endorsed by the upstream maintainers.
+- Original research and research results belong to the original OpenJarvis researchers.
+- Upstream source code, contributions and licensing remain subject to the original project's applicable license and notices.
+
+For original research and project information, visit the [OpenJarvis GitHub repository](https://github.com/open-jarvis/OpenJarvis).
+
+---
+
+<div align="center">
+
+### PersonalJarvis
+
+**Personal AI. On Your Personal Devices.**
+
+Made with curiosity by **Mohamed Firose**.
+
+⭐ If you find this project interesting, explore the repository and follow its development.
+
+</div>

@@ -1,5 +1,5 @@
 {
-  "name": "openjarvis-signpath-build-hook",
+  "name": "personaljarvis-signpath-build-hook",
   "private": true,
   "type": "module",
   "scripts": {

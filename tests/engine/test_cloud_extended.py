@@ -7,10 +7,10 @@ from unittest import mock
 
 import pytest
 
-from openjarvis.core.registry import EngineRegistry
-from openjarvis.core.types import Message, Role
-from openjarvis.engine._base import EngineConnectionError
-from openjarvis.engine.cloud import (
+from personaljarvis.core.registry import EngineRegistry
+from personaljarvis.core.types import Message, Role
+from personaljarvis.engine._base import EngineConnectionError
+from personaljarvis.engine.cloud import (
     _ANTHROPIC_MODELS,
     _GOOGLE_MODELS,
     _OPENAI_MODELS,
@@ -448,6 +448,55 @@ class TestCloudGemini:
                 [Message(role=Role.USER, content="Hi")], model="gemini-3-flash"
             )
         assert result["content"] == "I am Gemini 3 Flash"
+
+    @pytest.mark.parametrize(
+        (
+            "prompt_tokens",
+            "completion_tokens",
+            "expected_prompt",
+            "expected_completion",
+        ),
+        [(None, 5, 0, 5), (10, None, 10, 0), (None, None, 0, 0)],
+    )
+    def test_gemini_missing_usage_counts_default_to_zero(
+        self,
+        monkeypatch: pytest.MonkeyPatch,
+        prompt_tokens: int | None,
+        completion_tokens: int | None,
+        expected_prompt: int,
+        expected_completion: int,
+    ) -> None:
+        engine = _make_cloud_engine(monkeypatch)
+        fake_client = mock.MagicMock()
+        fake_client.models.generate_content.return_value = SimpleNamespace(
+            text="Gemini response",
+            usage_metadata=SimpleNamespace(
+                prompt_token_count=prompt_tokens,
+                candidates_token_count=completion_tokens,
+            ),
+        )
+        engine._google_client = fake_client
+
+        fake_types = mock.MagicMock()
+        fake_types.GenerateContentConfig.return_value = mock.MagicMock()
+        with mock.patch.dict(
+            "sys.modules",
+            {
+                "google": mock.MagicMock(),
+                "google.genai": mock.MagicMock(),
+                "google.genai.types": fake_types,
+            },
+        ):
+            result = engine.generate(
+                [Message(role=Role.USER, content="Hi")],
+                model="gemini-3-flash-preview",
+            )
+
+        assert result["usage"] == {
+            "prompt_tokens": expected_prompt,
+            "completion_tokens": expected_completion,
+            "total_tokens": expected_prompt + expected_completion,
+        }
 
     def test_gemini_function_call_extraction(
         self, monkeypatch: pytest.MonkeyPatch

@@ -21,14 +21,14 @@ foreach ($installer in ($setup + $msi)) {
 
 # Tauri restores the unsigned build output after each bundle. Check the
 # signed copies inside the installers that users actually receive.
-$work = Join-Path $env:RUNNER_TEMP "verify-openjarvis-$([guid]::NewGuid())"
+$work = Join-Path $env:RUNNER_TEMP "verify-personaljarvis-$([guid]::NewGuid())"
 foreach ($package in $msi) {
     $image = Join-Path $work 'msi'
     New-Item -ItemType Directory -Path $image -Force | Out-Null
     $arguments = '/a "{0}" /qn /norestart TARGETDIR="{1}"' -f $package, $image
     $process = Start-Process -FilePath 'msiexec.exe' -ArgumentList $arguments -Wait -PassThru
     if ($process.ExitCode -ne 0) { throw "MSI extraction failed with exit code $($process.ExitCode)" }
-    $app = @(Get-ChildItem -LiteralPath $image -Recurse -File -Filter 'openjarvis-desktop.exe')
+    $app = @(Get-ChildItem -LiteralPath $image -Recurse -File -Filter 'personaljarvis-desktop.exe')
     if ($app.Count -ne 1) { throw 'Expected one desktop application in the MSI' }
     & $verify -Path $app[0].FullName -ExpectedThumbprint $ExpectedThumbprint
 }
@@ -36,6 +36,6 @@ foreach ($package in $msi) {
 $installDirectory = Join-Path $work 'nsis'
 $process = Start-Process -FilePath $setup[0] -ArgumentList "/S /D=$installDirectory" -Wait -PassThru
 if ($process.ExitCode -ne 0) { throw "NSIS installation failed with exit code $($process.ExitCode)" }
-foreach ($binary in @('openjarvis-desktop.exe', 'uninstall.exe')) {
+foreach ($binary in @('personaljarvis-desktop.exe', 'uninstall.exe')) {
     & $verify -Path (Join-Path $installDirectory $binary) -ExpectedThumbprint $ExpectedThumbprint
 }

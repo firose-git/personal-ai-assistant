@@ -11,7 +11,7 @@
       "only_parents": {
         "pdfplumber": "0.11.10"
       },
-      "reason": "No patched Pillow release is available. OpenJarvis and pdfplumber do not use the affected ImageMath division or modulo operations. Remove this exception as soon as a patched release is available.",
+      "reason": "No patched Pillow release is available. PersonalJarvis and pdfplumber do not use the affected ImageMath division or modulo operations. Remove this exception as soon as a patched release is available.",
       "upstream": "https://github.com/advisories/GHSA-rr9w-vmjp-9cg9",
       "expires": "2027-01-15"
     },

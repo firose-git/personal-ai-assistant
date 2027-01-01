@@ -4,11 +4,11 @@ from __future__ import annotations
 
 import pytest
 
-from openjarvis.core.events import EventBus, EventType
-from openjarvis.workflow.builder import WorkflowBuilder
-from openjarvis.workflow.engine import WorkflowEngine
-from openjarvis.workflow.graph import WorkflowGraph
-from openjarvis.workflow.types import NodeType, WorkflowEdge, WorkflowNode
+from personaljarvis.core.events import EventBus, EventType
+from personaljarvis.workflow.builder import WorkflowBuilder
+from personaljarvis.workflow.engine import WorkflowEngine
+from personaljarvis.workflow.graph import WorkflowGraph
+from personaljarvis.workflow.types import NodeType, WorkflowEdge, WorkflowNode
 
 
 class TestWorkflowGraph:

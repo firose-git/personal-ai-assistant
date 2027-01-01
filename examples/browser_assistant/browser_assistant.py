@@ -50,10 +50,10 @@ def main() -> None:
     args = parser.parse_args()
 
     try:
-        from openjarvis import Jarvis
+        from personaljarvis import Jarvis
     except ImportError:
         print(
-            "Error: openjarvis is not installed. "
+            "Error: personaljarvis is not installed. "
             "Install it with:  uv sync --extra dev",
             file=sys.stderr,
         )
@@ -75,8 +75,7 @@ def main() -> None:
 
     print(f"Query: {args.query}")
     print(
-        f"Model: {args.model}  |  Engine: {args.engine}"
-        f"  |  Max turns: {args.max_turns}"
+        f"Model: {args.model}  |  Engine: {args.engine}  |  Max turns: {args.max_turns}"
     )
     print("-" * 60)
 

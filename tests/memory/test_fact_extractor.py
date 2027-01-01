@@ -1,8 +1,8 @@
-"""Tests for the LLM-backed fact extractor (openjarvis.memory.extractor)."""
+"""Tests for the LLM-backed fact extractor (personaljarvis.memory.extractor)."""
 
 from __future__ import annotations
 
-from openjarvis.memory.extractor import FactExtractor
+from personaljarvis.memory.extractor import FactExtractor
 
 
 class FakeEngine:
