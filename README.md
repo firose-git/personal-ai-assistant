@@ -50,12 +50,15 @@ The objective is to explore a personal AI assistant that can run on personal dev
 
 ### 🎯 Project Vision
 
+<div align="left">
+
 - Build a personal AI assistant.
 - Explore local-first AI experiences.
 - Support intelligent conversational interactions.
 - Enable extensible agent-based workflows.
 - Keep personal configuration and credentials under the user's control.
-
+  
+</div>
 > PersonalJarvis is an independent personal fork. The original OpenJarvis research, framework and reported research results belong to the upstream project and its researchers.
 
 ---
