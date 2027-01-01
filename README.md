@@ -51,7 +51,7 @@ The vision is to create a personal AI experience that brings intelligent assista
 
 ### 🎯 Project Vision
 
-<div align="left">
+<div align="center">
 
 | | Vision |
 |:---:|:---|
