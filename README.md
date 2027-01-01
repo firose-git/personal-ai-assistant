@@ -38,30 +38,35 @@
 
 > 📥 **Note:** Click the demo video link above to download the original `demo_video.mp4` file. If you have any questions or need further information about PersonalJarvis, feel free to contact me at **[Email](mailto:mohamedfirose2312@gmail.com)**.
 
+
 ---
 
 ## ✨ About PersonalJarvis
 
-**PersonalJarvis** is my personal adaptation of the open-source **OpenJarvis** project developed by the original upstream research team.
+**PersonalJarvis** is my personal adaptation of **[OpenJarvis](https://github.com/open-jarvis/OpenJarvis)**, an open-source personal AI research project.
 
-It builds upon the upstream local-first personal AI framework while introducing my own project identity, package naming and runtime configuration.
+Built upon the upstream local-first AI framework, PersonalJarvis introduces its own project identity, package naming and runtime configuration while retaining the original project's core concepts.
 
-The objective is to explore a personal AI assistant that can run on personal devices, provide an intuitive conversational experience and support intelligent agent-based workflows.
+The vision is to create a personal AI experience that brings intelligent assistance, conversational interaction and agent-based capabilities directly to personal devices.
 
 ### 🎯 Project Vision
 
 <div align="left">
 
-- Build a personal AI assistant.
-- Explore local-first AI experiences.
-- Support intelligent conversational interactions.
-- Enable extensible agent-based workflows.
-- Keep personal configuration and credentials under the user's control.
-  
+| | Vision |
+|:---:|:---|
+| 🧠 | **Personal AI** — Build an intelligent assistant for everyday tasks. |
+| 🔒 | **Privacy First** — Keep personal configurations and credentials under your control. |
+| 💻 | **Local-First** — Explore AI experiences running on personal devices. |
+| 💬 | **Smart Interaction** — Enable natural and intuitive conversations. |
+| 🤖 | **Agentic AI** — Support extensible agents and intelligent workflows. |
+
 </div>
-> PersonalJarvis is an independent personal fork. The original OpenJarvis research, framework and reported research results belong to the upstream project and its researchers.
+
+> 💡 **Project Note:** PersonalJarvis is an independent personal fork of OpenJarvis. Original research, framework contributions and research results remain attributed to the upstream researchers and maintainers.
 
 ---
+
 
 ## 🧠 Key Features
 
