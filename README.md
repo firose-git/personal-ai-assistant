@@ -36,7 +36,7 @@
 </div>
 
 
-> 📥 **Note:** Click the demo video link above to download the original `demo_video.mp4` file. If you have any questions or need further information about PersonalJarvis, feel free to contact me at **[your-email@example.com](mailto:your-email@example.com)**.
+> 📥 **Note:** Click the demo video link above to download the original `demo_video.mp4` file. If you have any questions or need further information about PersonalJarvis, feel free to contact me at **[Email](mailto:mohamedfirose2312@gmail.com)**.
 
 ---
 
@@ -394,3 +394,4 @@ Made with curiosity by **Mohamed Firose**.
 ⭐ If you find this project interesting, explore the repository and follow its development.
 
 </div>
+
