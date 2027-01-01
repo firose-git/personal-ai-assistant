@@ -15,7 +15,6 @@
     <img src="https://img.shields.io/badge/Based%20on-OpenJarvis-2563EB?style=for-the-badge" alt="OpenJarvis">
   </a>
   <img src="https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python">
-  <img src="https://img.shields.io/badge/License-Apache%202.0-16A34A?style=for-the-badge" alt="License">
 </p>
 
 **Created by Mohamed Firose**
