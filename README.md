@@ -36,7 +36,7 @@
 </div>
 
 
-> **Note:** Keep `demo_video.mp4` in the root directory of this repository. GitHub README video playback requires a supported uploaded video asset; if the relative video tag does not render, use a GitHub video attachment URL instead.
+> 📥 **Note:** Click the demo video link above to download the original `demo_video.mp4` file. If you have any questions or need further information about PersonalJarvis, feel free to contact me at **[your-email@example.com](mailto:your-email@example.com)**.
 
 ---
 
